@@ -1,0 +1,163 @@
+/* --- Global Resets & Layout --- */
+:root {
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-secondary: #475569;
+  --border-color: #e2e8f0;
+}
+
+/* 1. FORCE THE BODY TO FILL SCREEN BUT NOT SCROLL */
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* Prevents double scrollbars on the window */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+}
+
+/* 2. MAKE THE APP CONTAINER A FIXED VIEWPORT */
+.app-container {
+  height: 100vh; /* Exactly the height of the screen */
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Header --- */
+.app-header {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 0;
+  flex-shrink: 0; /* Ensures header never collapses */
+  z-index: 10;
+}
+
+.header-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--primary-color);
+}
+
+/* 3. MAKE THE MAIN CONTENT SCROLLABLE */
+.main-content {
+  flex: 1; /* Takes up all remaining space */
+  overflow-y: auto; /* ENABLES SCROLLING HERE */
+  padding: 2rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  
+  /* Centers the inner content */
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+/* WRAPPER TO KEEP CONTENT WIDTH CONSISTENT */
+/* We apply the max-width to the children, not the scroll container itself, 
+   to prevent scrollbar shifting issues */
+.input-card, .course-renderer {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* --- Input Section --- */
+.input-card {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+  flex-shrink: 0; /* Prevents input from shrinking when content loads */
+}
+
+.input-card label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.input-group button {
+  padding: 10px 24px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.input-group button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.error-message {
+  margin-top: 1rem;
+  color: #dc2626;
+  background-color: #fef2f2;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #fecaca;
+}
+
+/* --- Markdown / Course Renderer Styles --- */
+.course-renderer {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem; /* Adds space at bottom when scrolling */
+}
+
+.course-renderer h1 { font-size: 2.25rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; color: #111827; }
+.course-renderer h2 { font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #1f2937; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem; }
+.course-renderer h3 { font-size: 1.35rem; margin-top: 2rem; margin-bottom: 0.75rem; color: #334155; }
+.course-renderer p { margin-bottom: 1.25rem; color: #374151; }
+.course-renderer ul, .course-renderer ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+.course-renderer li { margin-bottom: 0.5rem; }
+.course-renderer blockquote { border-left: 4px solid var(--primary-color); background-color: #eff6ff; margin: 1.5rem 0; padding: 1rem 1.5rem; font-style: italic; color: #475569; }
+
+/* Tables */
+.table-container { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border-color); border-radius: 6px; }
+.course-renderer table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.course-renderer th { background-color: #f1f5f9; text-align: left; padding: 12px 16px; font-weight: 600; color: #334155; border-bottom: 2px solid var(--border-color); }
+.course-renderer td { padding: 12px 16px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+
+/* Code Blocks */
+.code-block-wrapper { margin: 1.5rem 0; border-radius: 6px; overflow: hidden; border: 1px solid #333; }
+.code-header { background-color: #1e1e1e; color: #e5e5e5; padding: 6px 12px; font-size: 0.75rem; font-family: monospace; text-transform: uppercase; border-bottom: 1px solid #333; }
+.inline-code { background-color: #f3f4f6; color: #e11d48; padding: 0.2em 0.4em; border-radius: 4px; font-family: monospace; font-size: 0.9em; border: 1px solid #e5e7eb; }
+
+/* Math */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 1rem 0; }
